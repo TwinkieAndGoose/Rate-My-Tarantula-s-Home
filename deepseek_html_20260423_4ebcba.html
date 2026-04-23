@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Tarantula Haven | Enclosure Check for New World Terrestrials</title>
+    <!-- Google Fonts & simple reset for clean aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f0e6 0%, #dde5da 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2e1f;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 2px 5px rgba(0,0,0,0.02);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header area */
+        .header {
+            background: #2c5e2f;
+            padding: 1.8rem 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-weight: 600;
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header h1 span {
+            font-size: 2rem;
+        }
+
+        .header p {
+            margin-top: 0.6rem;
+            font-weight: 400;
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        /* score card */
+        .score-panel {
+            background: #fef9e8;
+            margin: 1.5rem 2rem 0 2rem;
+            border-radius: 2rem;
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #ebe2cc;
+        }
+
+        .score-box {
+            background: #2c5e2f;
+            border-radius: 2rem;
+            padding: 0.5rem 1.5rem;
+            color: white;
+            text-align: center;
+            min-width: 130px;
+        }
+
+        .score-box .score-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .score-box .score-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .feedback-area {
+            flex: 1;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #2c3e2b;
+            background: #fff6e5;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+        }
+
+        /* form/questions grid */
+        .questions-section {
+            padding: 1rem 2rem 2rem 2rem;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e4e9df;
+            transition: all 0.2s;
+        }
+
+        .question-card:hover {
+            border-color: #cbdcc2;
+            box-shadow: 0 8px 18px rgba(60, 70, 40, 0.05);
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .question-icon {
+            background: #eef3ea;
+            border-radius: 60px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #3a6b2f;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: #f9fbf7;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #dfe7d8;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+
+        .option.selected {
+            background: #2c5e2f10;
+            border-color: #2c5e2f;
+            box-shadow: 0 0 0 2px rgba(44, 94, 47, 0.2);
+        }
+
+        .option input {
+            accent-color: #2c5e2f;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .option label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: #2a3e25;
+        }
+
+        /* button */
+        .action-btn {
+            background: #2c5e2f;
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 3rem;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.2px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .action-btn:hover {
+            background: #1e4620;
+            transform: scale(0.98);
+        }
+
+        /* detailed comments */
+        .detailed-comments {
+            background: #f6f9f2;
+            border-radius: 1.5rem;
+            margin-top: 1.5rem;
+            padding: 1.3rem 1.7rem;
+            border-left: 6px solid #2c5e2f;
+        }
+
+        .detailed-comments h3 {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .comment-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+
+        .comment-list li {
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            padding-left: 1.2rem;
+            position: relative;
+            line-height: 1.4;
+        }
+
+        .comment-list li::before {
+            content: "•";
+            color: #2c5e2f;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .good {
+            color: #2b6e2f;
+            font-weight: 500;
+        }
+        .neutral {
+            color: #b77f2e;
+        }
+        .bad {
+            color: #bc4742;
+            font-weight: 500;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 1rem 2rem 1.5rem;
+            color: #658354;
+            border-top: 1px solid #e2e8da;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 650px) {
+            body { padding: 1rem; }
+            .score-panel { flex-direction: column; align-items: stretch; }
+            .question-card { padding: 1rem; }
+            .options { gap: 0.6rem; }
+            .option { padding: 0.3rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>
+            <span>🕷️</span> Tarantula Habitat Check
+            <span>🌿</span>
+        </h1>
+        <p>Evaluate your enclosure for <strong>New World terrestrial tarantulas</strong> · aim for 100 points</p>
+    </div>
+
+    <div class="score-panel" id="scorePanel">
+        <div class="score-box">
+            <div class="score-value" id="scoreValue">0</div>
+            <div class="score-label">out of 100</div>
+        </div>
+        <div class="feedback-area" id="shortFeedback">
+            🌱 Answer the questions to see your rating
+        </div>
+    </div>
+
+    <div class="questions-section" id="questionsContainer">
+        <!-- questions injected via JS for flexibility, but also hardcoded structure is fine. We'll generate from data -->
+    </div>
+
+    <div style="padding: 0 2rem 0.5rem 2rem;">
+        <button class="action-btn" id="calculateBtn">🐞 Evaluate enclosure 🕸️</button>
+    </div>
+
+    <div class="detailed-comments" id="commentsDetail">
+        <h3>📋 Improvement Guide</h3>
+        <div id="commentListArea">Select answers, then click evaluate. We'll highlight what to change.</div>
+    </div>
+    <footer>⚖️ Based on New World terrestrial standards (e.g., Grammostola, Brachypelma, Tliltocatl). Safe & happy tarantula = high score.</footer>
+</div>
+
+<script>
+    // ----- QUESTION BANK ------------------------------------------------
+    // Each question: id, text, answers: each answer has {text, scoreValue, commentAdvice, neutralFlag?}
+    // ScoreValue: positive = adds points (max total 100 distributed), neutral=0, bad = negative points but we cap at 0 total per question? but we'll apply raw addition: max 100 total.
+    // We'll design 8 questions with max total point sum = 100. We can assign weights accordingly.
+    // Weights:
+    // Q1 water dish: max 15 pts (yes=15, idk=0, no=-5 but min 0 per q? but we will allow negative impact to total but final min 0 score.
+    // Q2 substrate depth: 15pts (deep enough=15, moderate=5, shallow=-8)
+    // Q3 hide availability: 12pts (proper hide=12, partial=3, none=-10)
+    // Q4 enclosure size (floor space): 13pts (good=13, ok=4, too small=-10)
+    // Q5 ventilation / cross ventilation: 10pts (good mesh/cross=10, some=2, poor/stuffy=-8)
+    // Q6 moisture/humidity safety: 12pts (dry with water dish=12, slightly moist=4, swampy=-15)
+    // Q7 fall risk / height: 13pts (low minimal fall=13, moderate fall risk=2, dangerous height=-12)
+    // Q8 decorations / clutter: 10pts (good clutter=10, some=3, bare=-6)
+    // total sum = 15+15+12+13+10+12+13+10 = 100 exactly.
+    
+    const questionsData = [
+        {
+            id: "water_dish",
+            text: "💧 Does the enclosure have an appropriate water dish?",
+            answers: [
+                { text: "Yes", score: 15, comment: "✓ Perfect! A clean, shallow water dish is essential for hydration & humidity gradient.", type: "good" },
+                { text: "I don't know", score: 0, comment: "⚠️ Neutral: unsure means you should add a shallow, escape-proof dish. Terrestrials need constant fresh water.", type: "neutral" },
+                { text: "No", score: -8, comment: "❌ Dangerous! Lack of water dish leads to dehydration and death. Add a shallow dish immediately.", type: "bad" }
+            ]
+        },
+        {
+            id: "substrate_depth",
+            text: "🪨 Substrate depth: enough for burrowing & safety? (3-4 inches minimum for adults)",
+            answers: [
+                { text: "Yes, 4+ inches / deep substrate", score: 15, comment: "✓ Great depth! Allows natural burrowing and reduces fall injury.", type: "good" },
+                { text: "Around 2 inches (moderate)", score: 5, comment: "🌿 Acceptable but increase depth to 3-4 inches for happier spider.", type: "neutral" },
+                { text: "Shallow (<1.5 inches)", score: -8, comment: "❌ Too shallow! Risk of injury from falls, stress, no burrowing. Add more coco fiber/organic soil.", type: "bad" }
+            ]
+        },
+        {
+            id: "hide",
+            text: "🏠 Does your tarantula have a proper hide (cork bark, half-log, etc.)?",
+            answers: [
+                { text: "Yes, one or more hides", score: 12, comment: "✓ Excellent! Provides security and reduces stress.", type: "good" },
+                { text: "Partial / small shelter", score: 3, comment: "⚠️ Better than nothing, but add a proper dark hide where she can fully retreat.", type: "neutral" },
+                { text: "No hide at all", score: -10, comment: "❌ Urgent! Lack of hide causes chronic stress, defensiveness, and refusal to eat. Add cork bark.", type: "bad" }
+            ]
+        },
+        {
+            id: "enclosure_size",
+            text: "📏 Enclosure floor space (2-3x leg span length, not too huge nor cramped)",
+            answers: [
+                { text: "Ideal size (2-3x leg span)", score: 13, comment: "✓ Perfect dimensions, comfortable roaming area without being overwhelming.", type: "good" },
+                { text: "Slightly oversized or small", score: 4, comment: "⚠️ Might be okay but ensure it's not too cavernous or too cramped. Standard: ~3x leg span length.", type: "neutral" },
+                { text: "Too small or excessively huge", score: -10, comment: "❌ Too small = stress & molting issues; too big = prey/hunting problems. Adjust to recommended size.", type: "bad" }
+            ]
+        },
+        {
+            id: "ventilation",
+            text: "💨 Ventilation / cross ventilation (no stagnant air)",
+            answers: [
+                { text: "Good cross ventilation", score: 10, comment: "✓ Optimal airflow prevents mold and ensures healthy respiratory function.", type: "good" },
+                { text: "Some ventilation but limited", score: 2, comment: "⚠️ Moderate risk of stuffy air. Add side holes or mesh lid for more airflow.", type: "neutral" },
+                { text: "Poor / no ventilation", score: -8, comment: "❌ Dangerous! Stagnant air leads to fungal growth and respiratory distress. Modify enclosure for cross ventilation.", type: "bad" }
+            ]
+        },
+        {
+            id: "humidity_moisture",
+            text: "💦 Substrate moisture level (for typical New World terrestrial: mostly dry with damp corner)",
+            answers: [
+                { text: "Mostly dry with a damp corner / water dish overflow", score: 12, comment: "✓ Perfect! Avoids wet substrate but has hydration zone.", type: "good" },
+                { text: "Evenly moist but not swampy", score: 4, comment: "⚠️ Acceptable but monitor: too much moisture can cause mycosis. Let top dry out.", type: "neutral" },
+                { text: "Swampy/soggy substrate", score: -15, comment: "❌ Emergency! Chronic wet conditions kill terrestrial tarantulas (bacterial/fungal). Dry out immediately, increase ventilation.", type: "bad" }
+            ]
+        },
+        {
+            id: "fall_risk",
+            text: "⚠️ Fall risk: distance between substrate and lid (max 1.5x leg span to prevent injury)",
+            answers: [
+                { text: "Safe height (<1.5x leg span)", score: 13, comment: "✓ Excellent! Minimal fall risk, abdomen protected.", type: "good" },
+                { text: "Moderate fall risk (some gap)", score: 2, comment: "⚠️ Could be risky during climbing. Add more substrate to reduce height.", type: "neutral" },
+                { text: "High / dangerous fall zone", score: -12, comment: "❌ Critical! Terrestrials are vulnerable to ruptured abdomen from falls. Add substrate immediately.", type: "bad" }
+            ]
+        },
+        {
+            id: "clutter_decor",
+            text: "🌿 Clutter / decor (leaf litter, moss, fake plants) to provide anchor points and security",
+            answers: [
+                { text: "Good clutter & anchor points", score: 10, comment: "✓ Creates natural environment, webbing anchors and hides boost confidence.", type: "good" },
+                { text: "Some clutter but sparse", score: 3, comment: "⚠️ Add a few fake plants or cork pieces to enhance feeling of safety.", type: "neutral" },
+                { text: "Bare enclosure (no decor)", score: -6, comment: "❌ Stressful barren environment = insecure tarantula. Add soft foliage & hides.", type: "bad" }
+            ]
+        }
+    ];
+
+    // store user selections: answer index per question (null if none)
+    let userSelections = new Array(questionsData.length).fill(null);
+    let currentScore = 0;
+    
+    // Helper: render all questions
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        if (!container) return;
+        let html = '';
+        questionsData.forEach((q, idx) => {
+            const selectedIndex = userSelections[idx];
+            html += `
+                <div class="question-card" data-qidx="${idx}">
+                    <div class="question-text">
+                        <span>${q.text}</span>
+                        <span class="question-icon">new world 🌎</span>
+                    </div>
+                    <div class="options" id="options-${idx}">
+            `;
+            q.answers.forEach((ans, ansIdx) => {
+                const isChecked = (selectedIndex === ansIdx);
+                const checkedAttr = isChecked ? 'checked' : '';
+                html += `
+                    <div class="option ${isChecked ? 'selected' : ''}" data-qidx="${idx}" data-aidx="${ansIdx}">
+                        <input type="radio" name="q${idx}" id="q${idx}_opt${ansIdx}" value="${ans.score}" ${checkedAttr}>
+                        <label for="q${idx}_opt${ansIdx}">${ans.text}</label>
+                    </div>
+                `;
+            });
+            html += `</div></div>`;
+        });
+        container.innerHTML = html;
+
+        // attach event listeners to each radio button and div for styling
+        for (let i = 0; i < questionsData.length; i++) {
+            const radioGroup = document.getElementsByName(`q${i}`);
+            radioGroup.forEach((radio, ansIdx) => {
+                radio.addEventListener('change', (e) => {
+                    if (radio.checked) {
+                        userSelections[i] = ansIdx;
+                        // update visual active class on option wrapper
+                        const parentCard = document.querySelector(`.question-card[data-qidx="${i}"]`);
+                        if (parentCard) {
+                            const allOptions = parentCard.querySelectorAll('.option');
+                            allOptions.forEach((opt, idxInner) => {
+                                if (idxInner === ansIdx) opt.classList.add('selected');
+                                else opt.classList.remove('selected');
+                            });
+                        }
+                        // optional: auto-calc? but we keep manual evaluate.
+                    }
+                });
+            });
+            // also for existing selections: sync class on page load if any (but none initially)
+            if (userSelections[i] !== null) {
+                const selectedAns = userSelections[i];
+                const radioToCheck = document.getElementById(`q${i}_opt${selectedAns}`);
+                if (radioToCheck) radioToCheck.checked = true;
+                const parentDiv = document.querySelector(`.question-card[data-qidx="${i}"] .options`);
+                if (parentDiv) {
+                    const optDivs = parentDiv.querySelectorAll('.option');
+                    optDivs.forEach((div, idxDiv) => {
+                        if (idxDiv === selectedAns) div.classList.add('selected');
+                        else div.classList.remove('selected');
+                    });
+                }
+            }
+        }
+    }
+
+    // compute total score and detailed comments
+    function evaluateScore() {
+        let totalScore = 0;
+        const detailedComments = [];
+        let anyMissing = false;
+        
+        for (let i = 0; i < questionsData.length; i++) {
+            const selectedIdx = userSelections[i];
+            if (selectedIdx === null) {
+                anyMissing = true;
+                detailedComments.push({
+                    text: `❓ ${questionsData[i].text.slice(0, 60)}... — Not answered yet. Please select an option.`,
+                    type: 'neutral'
+                });
+                continue;
+            }
+            const answerObj = questionsData[i].answers[selectedIdx];
+            const scoreContribution = answerObj.score;
+            totalScore += scoreContribution;
+            
+            // add comment with appropriate icon/class
+            let prefixIcon = '';
+            if (answerObj.type === 'good') prefixIcon = '✅';
+            else if (answerObj.type === 'neutral') prefixIcon = '🟡';
+            else prefixIcon = '⚠️';
+            
+            detailedComments.push({
+                text: `${prefixIcon} ${questionsData[i].text.split(':')[0] || questionsData[i].text} → ${answerObj.comment}`,
+                type: answerObj.type,
+                rawComment: answerObj.comment
+            });
+        }
+        
+        // clamp total score between 0 and 100
+        let finalScore = Math.min(100, Math.max(0, totalScore));
+        
+        // build short feedback string
+        let shortMsg = '';
+        if (anyMissing) {
+            shortMsg = `📌 Score ${finalScore}/100 — Some questions unanswered. Complete all for best advice.`;
+        } else if (finalScore >= 85) {
+            shortMsg = `✨ Excellent: ${finalScore}/100! Your enclosure is tarantula-approved, keep up good practices! ✨`;
+        } else if (finalScore >= 65) {
+            shortMsg = `👍 Solid: ${finalScore}/100 — Several good choices but some improvements needed. See guide below.`;
+        } else if (finalScore >= 40) {
+            shortMsg = `🌱 Fair: ${finalScore}/100 — Moderate risks detected. Improve highlighted areas for a happier T.`;
+        } else {
+            shortMsg = `🚨 Critical: ${finalScore}/100 — Unsafe conditions! Immediate changes required to prevent harm. Read every warning.`;
+        }
+        
+        document.getElementById('scoreValue').innerText = finalScore;
+        document.getElementById('shortFeedback').innerHTML = shortMsg;
+        
+        // render detailed comment list
+        const commentContainer = document.getElementById('commentListArea');
+        if (commentContainer) {
+            if (detailedComments.length === 0) {
+                commentContainer.innerHTML = '<p>No answers selected yet.</p>';
+            } else {
+                let htmlList = '<ul class="comment-list">';
+                detailedComments.forEach(comm => {
+                    let colorClass = '';
+                    if (comm.type === 'good') colorClass = 'good';
+                    else if (comm.type === 'neutral') colorClass = 'neutral';
+                    else if (comm.type === 'bad') colorClass = 'bad';
+                    else colorClass = '';
+                    htmlList += `<li class="${colorClass}">${comm.text}</li>`;
+                });
+                // additional generic tip if score < 100 and not missing?
+                if (!anyMissing && finalScore < 100) {
+                    htmlList += `<li class="neutral">💡 Tip: Review neutral or bad answers above — each fix brings you closer to 100 points.</li>`;
+                } else if (finalScore === 100 && !anyMissing) {
+                    htmlList += `<li class="good">🏆 Perfect 100! Your New World terrestrial will thrive with this setup. Great job!</li>`;
+                }
+                htmlList += '</ul>';
+                commentContainer.innerHTML = htmlList;
+            }
+        }
+        
+        // add emoji warning if final score < 40
+        if (finalScore < 40 && !anyMissing) {
+            const commentDiv = document.getElementById('commentsDetail');
+            if (commentDiv && !commentDiv.querySelector('.urgent-badge')) {
+                // we can soft add but optionally leave
+            }
+        }
+        
+        return finalScore;
+    }
+    
+    // reset or compute on button click: re-evaluate selections and show
+    function handleEvaluate() {
+        // ensure we sync any pending radio state to userSelections (just in case double-check)
+        for (let i = 0; i < questionsData.length; i++) {
+            const radios = document.getElementsByName(`q${i}`);
+            let foundChecked = false;
+            for (let r = 0; r < radios.length; r++) {
+                if (radios[r].checked) {
+                    userSelections[i] = r;
+                    foundChecked = true;
+                    break;
+                }
+            }
+            if (!foundChecked && userSelections[i] !== null) {
+                // maybe previously selected but radio lost? then keep old selection sync check mark:
+                if (userSelections[i] !== null && radios[userSelections[i]]) {
+                    radios[userSelections[i]].checked = true;
+                    // also style sync
+                    const parentDiv = document.querySelector(`.question-card[data-qidx="${i}"]`);
+                    if(parentDiv){
+                        const opts = parentDiv.querySelectorAll('.option');
+                        opts.forEach((opt,idx)=>{ if(idx===userSelections[i]) opt.classList.add('selected'); else opt.classList.remove('selected');});
+                    }
+                } else {
+                    userSelections[i] = null;
+                }
+            }
+        }
+        evaluateScore();
+    }
+    
+    // initial render
+    renderQuestions();
+    
+    // add event listener to calculate button
+    const calcBtn = document.getElementById('calculateBtn');
+    if (calcBtn) calcBtn.addEventListener('click', handleEvaluate);
+    
+    // optional: also for initial display call evaluate to show placeholder
+    window.addEventListener('load', () => {
+        // ensure any future radio styling consistency
+        handleEvaluate(); // shows message that some unanswered, encourages user.
+    });
+    
+    // small improvement: auto re-evaluate if all questions answered maybe? we'll keep manual, but we add note.
+    // extra: double-check click on options -> remove missing warning? not needed but the evaluate call will refresh.
+    // user experience tip: after each answer you can click "Evaluate" again.
+</script>
+</body>
+</html>
